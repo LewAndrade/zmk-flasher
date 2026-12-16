@@ -3,7 +3,6 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
-GRADLE_CACHE="${HOME}/.cache/zmk-flasher/gradle-8.11.1"
 DIST_DIR="${REPO_ROOT}/dist"
 
 # Prefer Java 21 (SDKMAN Zulu 21) for AGP 8.7.x compatibility.
@@ -37,18 +36,22 @@ if [[ ! -d "${SDK_DIR}/platforms/android-34" ]] || [[ ! -d "${SDK_DIR}/build-too
   sdkmanager --sdk_root="$SDK_DIR" "platforms;android-34" "build-tools;34.0.0"
 fi
 
-if [[ ! -x "${GRADLE_CACHE}/bin/gradle" ]]; then
-  echo "==> Downloading Gradle 8.11.1..."
-  mkdir -p "$(dirname "$GRADLE_CACHE")"
-  tmp_zip="$(mktemp -t gradle.XXXXXX.zip)"
-  curl -fsSL "https://services.gradle.org/distributions/gradle-8.11.1-bin.zip" -o "$tmp_zip"
-  unzip -q "$tmp_zip" -d "$(dirname "$GRADLE_CACHE")"
-  rm -f "$tmp_zip"
-fi
-
 cd "$REPO_ROOT"
 echo "==> Running unit tests & assembling debug APK..."
-"${GRADLE_CACHE}/bin/gradle" --no-daemon testDebugUnitTest assembleDebug
+if ./gradlew --version >/dev/null 2>&1; then
+  ./gradlew --no-daemon testDebugUnitTest assembleDebug
+else
+  GRADLE_CACHE="${HOME}/.cache/zmk-flasher/gradle-8.11.1"
+  if [[ ! -x "${GRADLE_CACHE}/bin/gradle" ]]; then
+    echo "==> Downloading Gradle 8.11.1 via curl..."
+    mkdir -p "$(dirname "$GRADLE_CACHE")"
+    tmp_zip="$(mktemp -t gradle.XXXXXX.zip)"
+    curl -fsSL "https://services.gradle.org/distributions/gradle-8.11.1-bin.zip" -o "$tmp_zip"
+    unzip -q "$tmp_zip" -d "$(dirname "$GRADLE_CACHE")"
+    rm -f "$tmp_zip"
+  fi
+  "${GRADLE_CACHE}/bin/gradle" --no-daemon testDebugUnitTest assembleDebug
+fi
 
 cp "${REPO_ROOT}/app/build/outputs/apk/debug/app-debug.apk" "${DIST_DIR}/zmk-flasher.apk"
 echo "==> Built ${DIST_DIR}/zmk-flasher.apk ($(stat -f%z "${DIST_DIR}/zmk-flasher.apk") bytes)"

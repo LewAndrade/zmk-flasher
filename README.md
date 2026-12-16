@@ -85,11 +85,10 @@ The reference publisher is `scripts/zmk-build.sh` in [LewAndrade/zmk-config](htt
 
 - JDK 21 (`scripts/build-apk.sh` automatically prefers `~/.sdkman/candidates/java/21-zulu` when present)
 - Android SDK API 34 (`platforms;android-34` and `build-tools;34.0.0`)
-- Gradle 8.11.1
 
 ### Build on macOS
 
-Run the helper script, which installs missing Android API 34 command-line tools (macOS distribution) and Gradle 8.11.1, runs unit tests, and copies the debug APK to `dist/zmk-flasher.apk`:
+Run the helper script, which installs missing Android API 34 command-line tools (macOS distribution), runs unit tests via `./gradlew`, and copies the debug APK to `dist/zmk-flasher.apk`:
 
 ```sh
 ./scripts/build-apk.sh
@@ -97,18 +96,18 @@ Run the helper script, which installs missing Android API 34 command-line tools 
 
 ### Build on Linux or with an existing SDK
 
-With `ANDROID_HOME` configured and Gradle 8.11.1 on your `PATH`, run unit tests and assemble the debug APK:
+With `ANDROID_HOME` configured, run unit tests and assemble the debug APK using the bundled Gradle wrapper:
 
 ```sh
-gradle --no-daemon testDebugUnitTest assembleDebug
+./gradlew --no-daemon testDebugUnitTest assembleDebug
 ```
 
 The built APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-GitHub Actions (`.github/workflows/build.yml`) runs `gradle --no-daemon testDebugUnitTest assembleDebug` on pushes and pull requests targeting `main` and uploads `app-debug.apk` as a workflow artifact.
+GitHub Actions (`.github/workflows/build.yml`) runs `./gradlew --no-daemon testDebugUnitTest assembleDebug` on pushes and pull requests targeting `main` and uploads `app-debug.apk` as a workflow artifact.
 
 ## Contribute
 
 1. Fork this repository and create a branch from `main`.
-2. Make your changes and run the unit test suite (`gradle --no-daemon testDebugUnitTest`).
+2. Make your changes and run the unit test suite (`./gradlew --no-daemon testDebugUnitTest`).
 3. Open a pull request against `main`.
