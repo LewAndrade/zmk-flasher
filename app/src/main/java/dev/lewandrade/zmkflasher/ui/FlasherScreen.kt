@@ -671,25 +671,23 @@ private fun BuildHeroCard(
             )
 
             if (manifest.changes.isNotEmpty()) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        for (line in manifest.changes.take(4)) {
-                            Text(
-                                text = "• $line",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                var expanded by remember(manifest.buildId) { mutableStateOf(false) }
+                val visible = if (expanded) manifest.changes else manifest.changes.take(3)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (line in visible) {
+                        ChangeItemRow(line)
+                    }
+                    if (manifest.changes.size > 3) {
+                        Text(
+                            text = if (expanded) "Show fewer changes" else "+${manifest.changes.size - 3} more changes",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .clickable { expanded = !expanded }
+                                .padding(vertical = 2.dp),
+                        )
                     }
                 }
             }
@@ -771,6 +769,41 @@ private fun ArtifactCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ChangeItemRow(raw: String) {
+    val parts = raw.split(" · ", limit = 2)
+    val badge = if (parts.size == 2) parts[0].trim() else null
+    val detail = if (parts.size == 2) parts[1].trim() else raw.trim()
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (badge != null) {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(6.dp),
+            ) {
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    maxLines = 1,
+                )
+            }
+        }
+        Text(
+            text = detail,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
