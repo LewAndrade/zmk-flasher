@@ -1,5 +1,6 @@
 package dev.lewandrade.zmkflasher
 
+import dev.lewandrade.zmkflasher.data.AppUpdater
 import dev.lewandrade.zmkflasher.data.FirmwareManifest
 import dev.lewandrade.zmkflasher.usb.ScsiBotProtocol
 import dev.lewandrade.zmkflasher.usb.Uf2Validator
@@ -14,42 +15,58 @@ import java.nio.ByteOrder
 class ZmkFlasherTests {
 
     @Test
-    fun parsesManifestJson() {
+    fun parsesV2ManifestJsonWithNoteAndChanges() {
         val json = """
             {
-              "version": 1,
-              "built_at": "2026-12-16T12:00:00Z",
+              "version": 2,
+              "build_id": "build-20261216-192945",
+              "note": "macOS scroll + lock",
+              "built_at": "2026-12-16T19:29:45Z",
               "board": "nice_nano//zmk",
+              "layers": ["default", "lower", "raise", "adjust"],
+              "changes": [
+                "sofle.conf: CONFIG_ZMK_POINTING=y",
+                "keymap: &scroll_encoder SCRL_UP SCRL_DOWN"
+              ],
               "git": {
                 "sha": "33635c5",
                 "branch": "master",
                 "dirty": true,
-                "message": "Enable macOS scroll"
+                "message": "Old commit"
               },
               "artifacts": {
                 "left": {
                   "file": "sofle_left.uf2",
                   "sha256": "abc123",
                   "size": 474112,
-                  "built_at": "2026-12-16T12:00:00Z"
+                  "built_at": "2026-12-16T19:29:45Z"
                 },
                 "right": {
                   "file": "sofle_right.uf2",
                   "sha256": "def456",
                   "size": 383488,
-                  "built_at": "2026-12-16T12:00:00Z"
+                  "built_at": "2026-12-16T19:29:45Z"
                 }
               }
             }
         """.trimIndent()
 
         val manifest = FirmwareManifest.parse(json)
-        assertEquals("nice_nano//zmk", manifest.board)
-        assertEquals("33635c5", manifest.git.sha)
-        assertTrue(manifest.git.dirty)
-        assertEquals(2, manifest.artifacts.size)
+        assertEquals("build-20261216-192945", manifest.buildId)
+        assertEquals("macOS scroll + lock", manifest.displayTitle)
+        assertEquals(4, manifest.layers.size)
+        assertEquals(2, manifest.changes.size)
         assertEquals("sofle_left.uf2", manifest.artifacts["left"]?.file)
         assertEquals(383488L, manifest.artifacts["right"]?.size)
+    }
+
+    @Test
+    fun comparesAppSemverCorrectly() {
+        assertTrue(AppUpdater.isNewerVersion("v1.1.0", "1.0.0"))
+        assertTrue(AppUpdater.isNewerVersion("v1.2.0", "1.1.9"))
+        assertTrue(AppUpdater.isNewerVersion("v2.0.0", "1.9.9"))
+        assertFalse(AppUpdater.isNewerVersion("v1.1.0", "1.1.0"))
+        assertFalse(AppUpdater.isNewerVersion("v1.0.9", "1.1.0"))
     }
 
     @Test
@@ -78,7 +95,7 @@ class ZmkFlasherTests {
         assertEquals(ScsiBotProtocol.CBW_SIGNATURE, le.getInt(0))
         assertEquals(42, le.getInt(4))
         assertEquals(512, le.getInt(8))
-        assertEquals(0x2A.toByte(), cbw[15]) // SCSI WRITE(10)
+        assertEquals(0x2A.toByte(), cbw[15])
         val lbaBe = ByteBuffer.wrap(cbw, 17, 4).order(ByteOrder.BIG_ENDIAN).int
         assertEquals(256, lbaBe)
 

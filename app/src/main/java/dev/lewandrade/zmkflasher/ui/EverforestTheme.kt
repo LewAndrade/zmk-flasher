@@ -6,52 +6,72 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import dev.lewandrade.zmkflasher.data.ThemeMode
 
 private val EverforestLightColors = lightColorScheme(
     primary = Color(0xFF35A77C),
-    onPrimary = Color(0xFFF3EAD3),
-    primaryContainer = Color(0xFFE5E6C5),
-    onPrimaryContainer = Color(0xFF425047),
+    onPrimary = Color(0xFFFDF6E3),
+    primaryContainer = Color(0xFFDFE8D5),
+    onPrimaryContainer = Color(0xFF2E4A3E),
     secondary = Color(0xFF3A94C5),
-    onSecondary = Color(0xFFF3EAD3),
-    secondaryContainer = Color(0xFFE1E7DD),
-    onSecondaryContainer = Color(0xFF3B4D54),
-    tertiary = Color(0xFFF57D26),
+    onSecondary = Color(0xFFFDF6E3),
+    secondaryContainer = Color(0xFFDCE6E2),
+    onSecondaryContainer = Color(0xFF2C4A56),
+    tertiary = Color(0xFFD6731E),
+    onTertiary = Color(0xFFFDF6E3),
+    tertiaryContainer = Color(0xFFF3E2C6),
+    onTertiaryContainer = Color(0xFF6B3D12),
     background = Color(0xFFF3EAD3),
-    onBackground = Color(0xFF5C6A72),
-    surface = Color(0xFFEAE4CA),
-    onSurface = Color(0xFF5C6A72),
-    surfaceVariant = Color(0xFFE5DFC5),
-    onSurfaceVariant = Color(0xFF708089),
-    outline = Color(0xFFB9C0AB),
-    error = Color(0xFFF85552),
-    onError = Color(0xFFF3EAD3),
+    onBackground = Color(0xFF4F5D65),
+    surface = Color(0xFFEBE4CB),
+    onSurface = Color(0xFF4F5D65),
+    surfaceVariant = Color(0xFFE2DCC3),
+    onSurfaceVariant = Color(0xFF7B8880),
+    surfaceContainer = Color(0xFFE8E1C8),
+    surfaceContainerHigh = Color(0xFFE3DCC2),
+    outline = Color(0xFFC5C9B4),
+    outlineVariant = Color(0xFFD6D3BA),
+    error = Color(0xFFE6514E),
+    onError = Color(0xFFFDF6E3),
 )
 
 private val EverforestDarkColors = darkColorScheme(
     primary = Color(0xFF83C092),
-    onPrimary = Color(0xFF293136),
-    primaryContainer = Color(0xFF48584E),
-    onPrimaryContainer = Color(0xFFD3C6AA),
+    onPrimary = Color(0xFF232A2E),
+    primaryContainer = Color(0xFF3C4F46),
+    onPrimaryContainer = Color(0xFFD3E4D2),
     secondary = Color(0xFF7FBBB3),
-    onSecondary = Color(0xFF293136),
-    secondaryContainer = Color(0xFF3F5865),
-    onSecondaryContainer = Color(0xFFD3C6AA),
+    onSecondary = Color(0xFF232A2E),
+    secondaryContainer = Color(0xFF364B52),
+    onSecondaryContainer = Color(0xFFCDE3DF),
     tertiary = Color(0xFFE69875),
-    background = Color(0xFF333C43),
+    onTertiary = Color(0xFF232A2E),
+    tertiaryContainer = Color(0xFF53453B),
+    onTertiaryContainer = Color(0xFFF2D6C3),
+    background = Color(0xFF2D353B),
     onBackground = Color(0xFFD3C6AA),
-    surface = Color(0xFF3A464C),
+    surface = Color(0xFF343F44),
     onSurface = Color(0xFFD3C6AA),
-    surfaceVariant = Color(0xFF434F55),
+    surfaceVariant = Color(0xFF3D484D),
     onSurfaceVariant = Color(0xFF9DA9A0),
-    outline = Color(0xFF5D6B66),
+    surfaceContainer = Color(0xFF323C41),
+    surfaceContainerHigh = Color(0xFF3A454B),
+    outline = Color(0xFF56635F),
+    outlineVariant = Color(0xFF455055),
     error = Color(0xFFE67E80),
-    onError = Color(0xFF293136),
+    onError = Color(0xFF232A2E),
 )
 
 @Composable
+fun isEverforestDark(mode: ThemeMode): Boolean = when (mode) {
+    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+}
+
+@Composable
 fun EverforestTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean,
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
