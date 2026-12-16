@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Left split half (rounded plate) -->
+    <path
+        android:fillColor="#F3EAD3"
+        android:pathData="M24,38 L44,38 A4,4 0 0,1 48,42 L48,66 A4,4 0 0,1 44,70 L24,70 A4,4 0 0,1 20,66 L20,42 A4,4 0 0,1 24,38 Z" />
+
+    <!-- Right split half (rounded plate) -->
+    <path
+        android:fillColor="#F3EAD3"
+        android:pathData="M64,38 L84,38 A4,4 0 0,1 88,42 L88,66 A4,4 0 0,1 84,70 L64,70 A4,4 0 0,1 60,66 L60,42 A4,4 0 0,1 64,38 Z" />
+
+    <!-- Keycaps on left half -->
+    <path android:fillColor="#3A464C" android:pathData="M25,44h7v5h-7z M35,43h8v5h-8z M25,52h7v5h-7z M35,51h8v5h-8z M28,60h15v5h-15z" />
+
+    <!-- Keycaps on right half -->
+    <path android:fillColor="#3A464C" android:pathData="M65,43h8v5h-8z M76,44h7v5h-7z M65,51h8v5h-8z M76,52h7v5h-7z M65,60h15v5h-15z" />
+
+    <!-- Flash lightning bolt in the split gap -->
+    <path
+        android:fillColor="#83C092"
+        android:pathData="M56.5,27 L46.5,55 L54,55 L51.5,81 L61.5,53 L54,53 Z" />
+</vector>
