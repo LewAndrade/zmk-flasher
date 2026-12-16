@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- nice!nano v1/v2 & Adafruit nRF52840 UF2 Bootloaders -->
+    <usb-device vendor-id="9114" product-id="179" />   <!-- 0x239A:0x00B3 nice!nano v2 -->
+    <usb-device vendor-id="9114" product-id="41" />    <!-- 0x239A:0x0029 Adafruit nRF52840 -->
+    <usb-device vendor-id="9114" product-id="82" />    <!-- 0x239A:0x0052 nRF52840 Feather -->
+    <usb-device vendor-id="9114" />                    <!-- Other Adafruit nRF52 bootloaders -->
+</resources>
